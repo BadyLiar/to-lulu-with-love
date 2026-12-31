@@ -288,7 +288,7 @@
       <p>
         Here's to more laughter, more adventures,
         more late-night conversations and more
-        moments that belong only to us.
+        moments that belongs only to us.
       </p>
 
       <p>
@@ -342,12 +342,13 @@
 
   </main>
 
-  <script>
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
-    const instruction = document.getElementById("instruction");
 
-let musicStarted = false;
+<script>
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+  const instruction = document.getElementById("instruction");
+
+  let musicStarted = false;
 
   envelope.addEventListener("click", () => {
 
@@ -358,23 +359,39 @@ let musicStarted = false;
     if (!musicStarted) {
       musicStarted = true;
 
-      const player = document.createElement("iframe");
+      const musicBox = document.createElement("div");
 
-      player.src =
-        "https://www.youtube.com/embed/8-F_TabGTq0?autoplay=1&loop=1&playlist=8-F_TabGTq0&controls=0&playsinline=1";
+      musicBox.style.cssText = `
+        margin: 35px auto;
+        max-width: 320px;
+        padding: 15px;
+        background: #eee1d0;
+        border: 1px solid #d0b9a5;
+        text-align: center;
+      `;
 
-      player.allow = "autoplay; encrypted-media";
-      player.title = "Our song";
+      musicBox.innerHTML = `
+        <p style="
+          font-family: Georgia, serif;
+          font-style: italic;
+          color: #853f48;
+          margin-bottom: 12px;
+        ">
+          A song for you, Lulu ♡
+        </p>
 
-      player.style.position = "fixed";
-      player.style.width = "1px";
-      player.style.height = "1px";
-      player.style.left = "-10px";
-      player.style.bottom = "0";
-      player.style.border = "0";
+        <iframe
+          width="100%"
+          height="180"
+          src="https://www.youtube.com/embed/8-F_TabGTq0?autoplay=1&playsinline=1"
+          title="Coming Up Roses instrumental"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          style="border:0;">
+        </iframe>
+      `;
 
-      document.body.appendChild(player);
+      letter.appendChild(musicBox);
     }
-
   });
 </script>
