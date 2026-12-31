@@ -312,13 +312,13 @@
   <div class="photo-grid">
 
     <div class="polaroid">
-      <img src="lulu-memory-1.webp"
+      <img src="images/lulu-memory-1.webp"
            alt="A special moment together">
       <p>One to keep forever ♡</p>
     </div>
 
     <div class="polaroid">
-      <img src="lulu-memory-2.webp"
+      <img src="images/lulu-memory-2.webp"
            alt="Another beautiful memory">
       <p>My favorite person ♡</p>
     </div>
@@ -347,12 +347,34 @@
     const letter = document.getElementById("letter");
     const instruction = document.getElementById("instruction");
 
-    envelope.addEventListener("click", () => {
-      letter.classList.add("show");
-      envelope.style.display = "none";
-      instruction.style.display = "none";
-    });
-  </script>
+let musicStarted = false;
 
-</body>
-</html>
+  envelope.addEventListener("click", () => {
+
+    letter.classList.add("show");
+    envelope.style.display = "none";
+    instruction.style.display = "none";
+
+    if (!musicStarted) {
+      musicStarted = true;
+
+      const player = document.createElement("iframe");
+
+      player.src =
+        "https://www.youtube.com/embed/8-F_TabGTq0?autoplay=1&loop=1&playlist=8-F_TabGTq0&controls=0&playsinline=1";
+
+      player.allow = "autoplay; encrypted-media";
+      player.title = "Our song";
+
+      player.style.position = "fixed";
+      player.style.width = "1px";
+      player.style.height = "1px";
+      player.style.left = "-10px";
+      player.style.bottom = "0";
+      player.style.border = "0";
+
+      document.body.appendChild(player);
+    }
+
+  });
+</script>
